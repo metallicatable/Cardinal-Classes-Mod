@@ -81,8 +81,6 @@ namespace fourClassesMod.Content.Items.Weapons.Cultist
                     {
                         Projectile.NewProjectile(source, position, perturbedSpeed, ModContent.ProjectileType<mixedCoralProjectile8>(), damage, knockback, player.whoAmI);
                     }
-
-
                 }
 
                 faithPlayer.FaithCurrent -= faithCost;

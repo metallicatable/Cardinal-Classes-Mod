@@ -14,7 +14,6 @@ namespace fourClassesMod.Content.Items.Weapons.Heretic
     internal class ShurikenBundle : ModItem
     {
 
-
         public override string Texture => $"fourClassesMod/Sprites/Weapons/ShurikenBundle"; 
 
         public override void SetDefaults()

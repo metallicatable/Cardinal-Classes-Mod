@@ -1,0 +1,26 @@
+Armor with DR focus
+
+(0% pre skeletron)
+(10% post-skeletron)
+(20% post-wof)
+(25% post-mech)
+(30% post-plantera)
+(35% post-empress)
+(45% post-moon lord)
+
+final premoonlord armor will be from duke fishron, and will be an upgrade from the plantera armour, though not necessary and plantera armour will still have a niche
+preduke weapons will be somewhat tailored to deal with it, making it a fair fight for true melee.
+
+Shield mechanic:
+-shield has a health and defense (maybe dr) stat.
+Example scenario:
+-shield with 100 hp and 60 defense (master)
+-player takes a hit of 50 damage
+shield is reduced to 50 hp and and the player takes 1 damage (from defense)
+
+Example scenario 2:
+-shield with 100 hp and 60 defense
+-player takes 200 damage
+-shield breaks, player takes 140 damage (overbreak does not change anything)
+
+shield regenerates over time

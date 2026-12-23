@@ -10,7 +10,7 @@ using fourClassesMod.Common;
 
 namespace fourClassesMod.Content.Items.Weapons.Heretic
 {
-    internal class SlimeRain : HereticWeapon
+    public class SlimeRain : HereticWeapon
     {
         public override string Texture => "fourClassesMod/Sprites/Weapons/SlimeRain";
  
