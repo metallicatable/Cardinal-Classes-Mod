@@ -245,6 +245,11 @@ Items: {
 		LifeCost: Mods.fourClassesMod.Items.BlisteringBlight.LifeCost
 		Tooltip: ""
 	}
+
+	Absorber: {
+		Tooltip: ""
+		DisplayName: Absorber
+	}
 }
 
 UI: {
@@ -324,6 +329,7 @@ Projectiles: {
 	WoodenDaggerProjectile.DisplayName: Wooden Dagger Projectile
 	BlisteringBlightProjectile.DisplayName: Blistering Blight Projectile
 	BlisteringBlightBoltProjectile.DisplayName: Blistering Blight Bolt Projectile
+	AbsorberBolt.DisplayName: Absorber Bolt
 }
 
 DamageClasses: {
