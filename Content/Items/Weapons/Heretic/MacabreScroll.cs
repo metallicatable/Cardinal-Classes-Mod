@@ -17,7 +17,7 @@ namespace fourClassesMod.Content.Items.Weapons.Heretic
 
         public override void SetDefaults()
         {
-            Item.damage = 15;
+            Item.damage = 17;
             Item.knockBack = 4f;
             Item.useStyle = ItemUseStyleID.Shoot; // Makes the player do the proper arm motion 
             Item.useAnimation = 60;
