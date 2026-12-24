@@ -1,4 +1,7 @@
-﻿using fourClassesMod.Common.Classes.Heretic;
+﻿using fourClassesMod.Common;
+using fourClassesMod.Common.Classes.Druid;
+using fourClassesMod.Common.Classes.Heretic;
+using fourClassesMod.Content.Prefixes;
 using JetBrains.Annotations;
 using Microsoft.Xna.Framework;
 using System;
@@ -31,10 +34,34 @@ namespace fourClassesMod.Content.Items.Weapons.Heretic
             lifeCostTooltip = this.GetLocalization("LifeCost");
         }
 
-        public override void ModifyTooltips(List<TooltipLine> tooltips)
-        {
 
-            var line = new TooltipLine(Mod, "LifeCost", lifeCost.ToString() + " life cost")
+        public override void ModifyTooltips(List<TooltipLine> tooltips) // Actually updates every frame
+        {
+            float iLCM = 1;//internalLifeCostMult
+            if (Item.prefix == ModContent.PrefixType<DoubleEdged>())
+            {
+                iLCM = 1.2f;
+            }
+            if (Item.prefix == ModContent.PrefixType<Safe>())
+            {
+                iLCM = 0.75f;
+            }
+            if (Item.prefix == ModContent.PrefixType<Draining>())
+            {
+                iLCM = 1.3f;
+            }
+            if (Item.prefix == ModContent.PrefixType<Visceral>())
+            {
+                iLCM = 0.85f;
+            }
+            if (Item.prefix == ModContent.PrefixType<Painful>())
+            {
+                iLCM = 1.3f;
+            }
+
+
+            int updatedLifeCost = (int)((lifeCost * CardinalPlayer.lifeCostMult) * iLCM) + CardinalPlayer.lifeCostFlat;
+            var line = new TooltipLine(Mod, "LifeCost", updatedLifeCost.ToString() + " life cost")
             {
                 OverrideColor = new Color(255, 255, 255)
             };
@@ -45,7 +72,29 @@ namespace fourClassesMod.Content.Items.Weapons.Heretic
         
         public override void UseAnimation(Player player)
         {
-            HereticResourceHandler.HereticBleeds(player, lifeCost);
+            float iLCM = 1;//internalLifeCostMult
+            if (Item.prefix == ModContent.PrefixType<DoubleEdged>())
+            {
+                iLCM = 1.2f;
+            }
+            if (Item.prefix == ModContent.PrefixType<Safe>())
+            {
+                iLCM = 0.75f;
+            }
+            if (Item.prefix == ModContent.PrefixType<Draining>())
+            {
+                iLCM = 1.3f;
+            }
+            if (Item.prefix == ModContent.PrefixType<Visceral>())
+            {
+                iLCM = 0.85f;
+            }
+            if (Item.prefix == ModContent.PrefixType<Painful>())
+            {
+                iLCM = 1.3f;
+            }
+            int updatedLifeCost = (int)((lifeCost * CardinalPlayer.lifeCostMult) * iLCM) + CardinalPlayer.lifeCostFlat;
+            HereticResourceHandler.HereticBleeds(player, updatedLifeCost);
         }
     }
 }

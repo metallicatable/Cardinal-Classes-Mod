@@ -21,7 +21,7 @@ namespace fourClassesMod.Content.Prefixes
         public virtual int critBonus => 0;
         public virtual float shootSpeedMult => 1f;
         public virtual float knockbackMult => 1f;
-        public virtual float LifeMult => 1f; // LIFECOST MUST BE SET IN CARDINALPLAYER AND PREFIX
+        public virtual float LifeMult => 1f; // LIFECOST MUST BE SET IN HERETICWEAPON AND PREFIX
 
 
         public override PrefixCategory Category => PrefixCategory.AnyWeapon;

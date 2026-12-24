@@ -124,6 +124,7 @@ Items: {
 	ShurikenBundle: {
 		DisplayName: Shuriken Bundle
 		Tooltip: ""
+		LifeCost: Mods.fourClassesMod.Items.ShurikenBundle.LifeCost
 	}
 
 	WintersWarmth: {
@@ -250,6 +251,22 @@ Items: {
 		Tooltip: ""
 		DisplayName: Absorber
 	}
+
+	LaserBomb: {
+		Tooltip: ""
+		DisplayName: Laser Bomb
+	}
+
+	StarheartBar: {
+		Tooltip: ""
+		DisplayName: Starheart Bar
+	}
+
+	SearingSunrise: {
+		Tooltip: ""
+		DisplayName: Searing Sunrise
+		LifeCost: Mods.fourClassesMod.Items.SearingSunrise.LifeCost
+	}
 }
 
 UI: {
@@ -330,6 +347,10 @@ Projectiles: {
 	BlisteringBlightProjectile.DisplayName: Blistering Blight Projectile
 	BlisteringBlightBoltProjectile.DisplayName: Blistering Blight Bolt Projectile
 	AbsorberBolt.DisplayName: Absorber Bolt
+	Spine2.DisplayName: Spine2
+	SearingSunriseProjectile.DisplayName: Searing Sunrise Projectile
+	SearingSunriseBoltProjectile.DisplayName: Searing Sunrise Bolt Projectile
+	SearingSunriseProjectile2.DisplayName: Searing Sunrise Projectile2
 }
 
 DamageClasses: {

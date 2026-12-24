@@ -11,7 +11,7 @@ namespace fourClassesMod.Common.Classes.Druid
     {
         
         public int EnergyCurrent; // Current value of our Cultist resource
-        public const int DefaultEnergyMax = 3000; // Default maximum value of energy resource
+        public const int DefaultEnergyMax = 200; // Default maximum value of energy resource
         public int EnergyMax; // Buffer variable that is used to reset maximum resource to default value in ResetDefaults().
         public int EnergyMax2; // Maximum amount of our Cultist resource. We will change that variable to increase maximum amount of our resource
         public bool EnergyMagnet = false;

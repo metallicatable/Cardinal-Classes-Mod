@@ -7,10 +7,9 @@ using Terraria.ModLoader;
 
 namespace fourClassesMod.Content.Items.Weapons.Druid
 {
-    internal class laserBomb : DruidWeapon
+    internal class LaserBomb : DruidWeapon
     {
         
-        private int energyCost; // Add our custom resource cost
         int laserColourTimer = 0;
         public override string Texture => $"Terraria/Images/Item_{ItemID.IronBroadsword}";
 

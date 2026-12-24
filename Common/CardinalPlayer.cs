@@ -16,8 +16,8 @@ namespace fourClassesMod.Common
     public class CardinalPlayer : ModPlayer
     {
         #region Heretic Variables
-        public float lifeCostMult = 1f;
-        public int lifeCostFlat = 0;
+        public static float lifeCostMult = 1f;
+        public static int lifeCostFlat = 0;
         #endregion
 
         #region Heretic Functions
@@ -26,38 +26,7 @@ namespace fourClassesMod.Common
             lifeCostFlat = 0;
             lifeCostMult = 1f;
         }
-
-        public override bool CanUseItem(Item item)
-        {
-            if (item.CountsAsClass<HereticDamageClass>())
-            {
-                if (item.prefix == ModContent.PrefixType<DoubleEdged>())
-                {
-                    lifeCostMult += 0.2f;
-                }
-
-                if (item.prefix == ModContent.PrefixType<Safe>())
-                {
-                    lifeCostMult -= 0.25f;
-                }
-
-                if (item.prefix == ModContent.PrefixType<Draining>())
-                {
-                    lifeCostMult += 0.3f;
-                }
-
-                if (item.prefix == ModContent.PrefixType<Visceral>())
-                {
-                    lifeCostMult -= 0.15f;
-                }
-
-                if (item.prefix == ModContent.PrefixType<Painful>())
-                {
-                    lifeCostMult += 0.3f;
-                }
-            }
-            return true;
-        }
+       
         #endregion
 
         #region Inventory Management

@@ -48,7 +48,7 @@ namespace fourClassesMod.Content.Items.Accessories.Heretic
                 player.GetDamage<HereticDamageClass>() += 0.15f;
             }
 
-            player.GetModPlayer<CardinalPlayer>().lifeCostMult -= 0.1f;
+            CardinalPlayer.lifeCostMult -= 0.1f;
             player.pStone = true; // gives pilosopher's stone effect and ensures it cant stack
 
         }

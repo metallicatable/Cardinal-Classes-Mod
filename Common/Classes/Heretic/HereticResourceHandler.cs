@@ -14,15 +14,13 @@ namespace fourClassesMod.Common.Classes.Heretic
     {
         public static void HereticBleeds(Player player, int damage) 
         {            
-            CardinalPlayer cardinal = player.GetModPlayer<CardinalPlayer>();
-            damage = (int)(damage * cardinal.lifeCostMult);
-            player.Hurt(player.DeathByLocalization("hereticDeathMessages." + Main.rand.Next(4)), (damage + cardinal.lifeCostFlat), 0, false, false, -1, false, 1000, 1000, 0f); 
+            player.Hurt(player.DeathByLocalization("hereticDeathMessages." + Main.rand.Next(4)), damage, 0, false, false, -1, false, 1000, 1000, 0f); 
         }
 
         public override void ResetEffects()
         {
-           // lifeCostFlat = 0;
-          //  lifeCostMult = 1f;
+            CardinalPlayer.lifeCostFlat = 0;
+            CardinalPlayer.lifeCostMult = 1f;
         }
     } 
 } 

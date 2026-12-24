@@ -25,7 +25,7 @@ namespace fourClassesMod.Content.Items.Accessories.Heretic
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetModPlayer<CardinalPlayer>().lifeCostMult -= 0.1f;
+            CardinalPlayer.lifeCostMult -= 0.1f;
         }
     }
 }

@@ -11,16 +11,16 @@ using Terraria.ModLoader;
  
 namespace fourClassesMod.Content.Items.Weapons.Heretic 
 {
-    internal class BlisteringBlight : HereticWeapon
+    internal class SearingSunrise : HereticWeapon
     {
 
-        public override string Texture => $"Terraria/Images/Item_{ItemID.Ichor}";
+        public override string Texture => $"fourClassesMod/Sprites/Weapons/SearingSunrise";
 
         public override void SetDefaults()
         {
             Item.damage = 60;
             Item.knockBack = 4f;
-            Item.useStyle = ItemUseStyleID.Shoot; // Makes the player do the proper arm motion 
+            Item.useStyle = ItemUseStyleID.Swing; // Makes the player do the proper arm motion 
             Item.useAnimation = 60;
             Item.useTime = 60;
             Item.width = 32;
@@ -29,9 +29,9 @@ namespace fourClassesMod.Content.Items.Weapons.Heretic
             Item.DamageType = ModContent.GetInstance<HereticDamageClass>();
             Item.noMelee = true; // The projectile will do the damage and not the item 
             Item.rare = ItemRarityID.White;
-            Item.shoot = ModContent.ProjectileType<BlisteringBlightProjectile>();
-
-            Item.shootSpeed = 8f; // This value bleeds into the behavior of the projectile as velocity, keep that in mind when tweaking values 
+            Item.shoot = ModContent.ProjectileType<SearingSunriseProjectile>();
+            Item.noUseGraphic = true;
+            Item.shootSpeed = 16f; // This value bleeds into the behavior of the projectile as velocity, keep that in mind when tweaking values 
         }
 
         public override int lifeCost => 100;
@@ -40,7 +40,7 @@ namespace fourClassesMod.Content.Items.Weapons.Heretic
         {
             if (player.statLife != player.statLifeMax2)
             {
-                damage /= 2;
+                type = ModContent.ProjectileType<SearingSunriseProjectile2>();
             }
         }
 
@@ -55,32 +55,60 @@ namespace fourClassesMod.Content.Items.Weapons.Heretic
         }
     }
 
-    public class BlisteringBlightProjectile : ModProjectile
+    public class SearingSunriseProjectile : ModProjectile
     {
-        public override string Texture => $"Terraria/Images/Projectile_{ProjectileID.Bullet}";
+        public override string Texture => $"fourClassesMod/Sprites/Projectiles/SearingSunrise";
         public override void SetDefaults()
         {
             AIType = ProjectileID.Bullet;
             Projectile.penetrate = -1; // The projectile will hit one enemy before disappearing
-            Projectile.timeLeft = 60;
+            Projectile.timeLeft = 20;
+            Projectile.friendly = true; // Can the projectile deal damage to enemies?
+            Projectile.hostile = false; // Can the projectile deal damage to the player?
         }
 
+        public override void AI()
+        {
+            Projectile.rotation = Projectile.velocity.ToRotation(); // make the projectile face the direction it's moving
+
+            Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default(Color), 1.5f);
+        }
         public override void OnKill(int timeLeft)
         {
 
+            Vector2 randomVelocity = Projectile.velocity ;
+            randomVelocity = randomVelocity.RotatedBy(MathHelper.ToRadians(-22)); // Randomly rotate the velocity by up to 45 degrees
+
             for (int i = 0; i < 4; i++)
             {
-                Vector2 randomVelocity = new Vector2();
-
-                randomVelocity.X = 6f;
-                randomVelocity = randomVelocity.RotatedBy(Main.rand.NextFloat(MathHelper.TwoPi));
-                Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, randomVelocity, ModContent.ProjectileType<BlisteringBlightBoltProjectile>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, randomVelocity, ModContent.ProjectileType<SearingSunriseBoltProjectile>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                randomVelocity = randomVelocity.RotatedBy(MathHelper.ToRadians(12)); // Randomly rotate the velocity by up to 45 degrees
             }
         }
 
     }
 
-    public class BlisteringBlightBoltProjectile : ModProjectile
+    public class SearingSunriseProjectile2 : ModProjectile
+    {
+        public override string Texture => $"fourClassesMod/Sprites/Projectiles/SearingSunrise";
+        public override void SetDefaults()
+        {
+            AIType = ProjectileID.Bullet;
+            Projectile.penetrate = -1; // The projectile will hit one enemy before disappearing
+            Projectile.timeLeft = 20;
+            Projectile.friendly = true; // Can the projectile deal damage to enemies?
+            Projectile.hostile = false; // Can the projectile deal damage to the player?
+        }
+
+        public override void AI()
+        {
+            Projectile.rotation = Projectile.velocity.ToRotation(); // make the projectile face the direction it's moving
+
+            Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default(Color), 1.5f);
+        }
+    }
+
+    public class SearingSunriseBoltProjectile : ModProjectile
     {
         public override string Texture => $"Terraria/Images/Projectile_{ProjectileID.TopazBolt}";
         public override void SetDefaults()
@@ -88,7 +116,7 @@ namespace fourClassesMod.Content.Items.Weapons.Heretic
             Projectile.width = 8; // The width of projectile hitbox
             Projectile.height = 8; // The height of projectile hitbox
 
-            Projectile.penetrate = -1; // The projectile will hit one enemy before disappearing
+            Projectile.penetrate = 1; // The projectile will hit one enemy before disappearing
             Projectile.timeLeft = 90;
             Projectile.friendly = true; // Can the projectile deal damage to enemies?
             Projectile.hostile = false; // Can the projectile deal damage to the player?
@@ -116,7 +144,7 @@ namespace fourClassesMod.Content.Items.Weapons.Heretic
 
         public override void AI()
         {
-            float maxDetectRadius = 400f; // The maximum radius at which a projectile can detect a target
+            float maxDetectRadius = 800f; // The maximum radius at which a projectile can detect a target
 
             // A short delay to homing behavior after being fired
             if (DelayTimer < 10)
@@ -145,7 +173,7 @@ namespace fourClassesMod.Content.Items.Weapons.Heretic
             // We only rotate by 3 degrees an update to give it a smooth trajectory. Increase the rotation speed here to make tighter turns
             float length = Projectile.velocity.Length();
             float targetAngle = Projectile.AngleTo(HomingTarget.Center);
-            Projectile.velocity = Projectile.velocity.ToRotation().AngleTowards(targetAngle, MathHelper.ToRadians(3)).ToRotationVector2() * length;
+            Projectile.velocity = Projectile.velocity.ToRotation().AngleTowards(targetAngle, MathHelper.ToRadians(15)).ToRotationVector2() * length;
             Projectile.rotation = Projectile.velocity.ToRotation();
         }
 
